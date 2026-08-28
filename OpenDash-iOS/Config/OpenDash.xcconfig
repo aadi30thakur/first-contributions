@@ -1,0 +1,30 @@
+// OpenDash build configuration.
+//
+// This is the iOS counterpart of Android's `local.properties` / Gradle properties. Keep
+// real tokens out of source control: either edit `Config/Local.xcconfig` (git-ignored, and
+// included below when present) or override these on the xcodebuild command line.
+
+// ── Identity ────────────────────────────────────────────────────────────────
+OD_BUNDLE_ID = com.opendash.app
+OD_DISPLAY_NAME = OpenDash
+OD_MARKETING_VERSION = 1.3.5
+OD_BUILD_NUMBER = 21
+
+// Set to your Apple Developer Team ID to enable automatic signing on device.
+OD_DEVELOPMENT_TEAM =
+
+// ── Optional integrations ───────────────────────────────────────────────────
+// Mirrors Android's USE_MAPBOX_NAVIGATION / MAPBOX_ACCESS_TOKEN.
+OD_USE_MAPBOX_NAVIGATION = NO
+OD_MAPBOX_ACCESS_TOKEN =
+
+// Mirrors Android's GOOGLE_WEB_CLIENT_ID. The iOS client id is what GoogleSignIn needs.
+OD_GOOGLE_WEB_CLIENT_ID =
+OD_GOOGLE_IOS_CLIENT_ID =
+// The reversed iOS client id, used as the OAuth callback URL scheme.
+OD_GOOGLE_REVERSED_CLIENT_ID = com.googleusercontent.apps.unconfigured
+
+// Only meaningful once the Firebase Crashlytics package is linked.
+OD_CRASHLYTICS_ENABLED = NO
+
+#include? "Local.xcconfig"

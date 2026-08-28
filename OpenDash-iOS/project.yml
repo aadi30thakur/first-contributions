@@ -1,0 +1,98 @@
+# XcodeGen spec — an alternative to the checked-in OpenDash.xcodeproj.
+#
+# The committed project uses Xcode 16 file-system-synchronised groups. If you are on an
+# older Xcode, or want to regenerate the project from scratch, install XcodeGen
+# (`brew install xcodegen`) and run `xcodegen generate` in this directory.
+
+name: OpenDash
+options:
+  bundleIdPrefix: com.opendash
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+configs:
+  Debug: debug
+  Release: release
+
+configFiles:
+  Debug: Config/OpenDash.xcconfig
+  Release: Config/OpenDash.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ALWAYS_SEARCH_USER_PATHS: NO
+    CLANG_ENABLE_MODULES: YES
+
+targets:
+  OpenDash:
+    type: application
+    platform: iOS
+    sources:
+      - path: OpenDash
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(OD_BUNDLE_ID)
+        MARKETING_VERSION: $(OD_MARKETING_VERSION)
+        CURRENT_PROJECT_VERSION: $(OD_BUILD_NUMBER)
+        DEVELOPMENT_TEAM: $(OD_DEVELOPMENT_TEAM)
+        INFOPLIST_FILE: Config/OpenDash-Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ENABLE_PREVIEWS: YES
+        OTHER_LDFLAGS: [$(inherited), -lsqlite3]
+    dependencies:
+      - target: OpenDashShareExtension
+        embed: true
+
+  OpenDashShareExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: OpenDashShareExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(OD_BUNDLE_ID).ShareExtension
+        MARKETING_VERSION: $(OD_MARKETING_VERSION)
+        CURRENT_PROJECT_VERSION: $(OD_BUILD_NUMBER)
+        DEVELOPMENT_TEAM: $(OD_DEVELOPMENT_TEAM)
+        INFOPLIST_FILE: Config/OpenDashShareExtension-Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: YES
+
+  OpenDashTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: OpenDashTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(OD_BUNDLE_ID).Tests
+        DEVELOPMENT_TEAM: $(OD_DEVELOPMENT_TEAM)
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: OpenDash
+
+schemes:
+  OpenDash:
+    build:
+      targets:
+        OpenDash: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - OpenDashTests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

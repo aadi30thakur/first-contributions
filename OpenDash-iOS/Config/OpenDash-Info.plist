@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>$(OD_DISPLAY_NAME)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+
+	<!-- Inbound destinations: `geo:` links (Android's geo intent filter), the share
+	     extension hand-off, and the Google sign-in OAuth callback. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER).share</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>opendash</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER).geo</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>geo</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER).googlesignin</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>$(OD_GOOGLE_REVERSED_CLIENT_ID)</string>
+			</array>
+		</dict>
+	</array>
+
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+	</dict>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+
+	<!-- Permission strings -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>OpenDash uses your location as the starting point when it previews a route to a shared destination.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>OpenDash saves the wallpapers you download to your photo library.</string>
+
+	<!-- OpenDash build configuration, read by AppConfig (the BuildConfig equivalent). -->
+	<key>ODGoogleWebClientID</key>
+	<string>$(OD_GOOGLE_WEB_CLIENT_ID)</string>
+	<key>ODGoogleIOSClientID</key>
+	<string>$(OD_GOOGLE_IOS_CLIENT_ID)</string>
+	<key>ODUseMapboxNavigation</key>
+	<string>$(OD_USE_MAPBOX_NAVIGATION)</string>
+	<key>ODMapboxAccessToken</key>
+	<string>$(OD_MAPBOX_ACCESS_TOKEN)</string>
+	<key>ODCrashlyticsEnabled</key>
+	<string>$(OD_CRASHLYTICS_ENABLED)</string>
+
+</dict>
+</plist>
